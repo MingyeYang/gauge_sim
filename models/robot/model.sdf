@@ -1,0 +1,189 @@
+<?xml version="1.0" ?>
+<!--
+  Temporary differential-drive robot for Gazebo Harmonic.
+  Frames (ROS side):  odom -> base_link -> base_scan / camera_link -> camera_optical_frame / imu_link
+  Topics (Gazebo side, bridged 1:1 to ROS by config/bridge.yaml):
+    /cmd_vel  /odom  /tf  /scan  /imu  /camera/image_raw  /camera/camera_info
+  base_link origin = centre of the wheel axle, 0.05 m above the ground.
+-->
+<sdf version="1.9">
+  <model name="robot">
+
+    <link name="base_link">
+      <inertial>
+        <mass>5.0</mass>
+        <inertia><ixx>0.0282</ixx><iyy>0.0417</iyy><izz>0.0615</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+
+      <collision name="body_collision">
+        <pose>0 0 0.03 0 0 0</pose>
+        <geometry><box><size>0.30 0.24 0.10</size></box></geometry>
+      </collision>
+      <visual name="body_visual">
+        <pose>0 0 0.03 0 0 0</pose>
+        <geometry><box><size>0.30 0.24 0.10</size></box></geometry>
+        <material><ambient>0.15 0.35 0.75 1</ambient><diffuse>0.15 0.35 0.75 1</diffuse></material>
+      </visual>
+
+      <!-- front and rear casters (frictionless balls) -->
+      <collision name="caster_front_collision">
+        <pose>0.12 0 -0.025 0 0 0</pose>
+        <geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="caster_front_visual">
+        <pose>0.12 0 -0.025 0 0 0</pose>
+        <geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+      <collision name="caster_rear_collision">
+        <pose>-0.12 0 -0.025 0 0 0</pose>
+        <geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="caster_rear_visual">
+        <pose>-0.12 0 -0.025 0 0 0</pose>
+        <geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+
+      <!-- camera mast (visual only) -->
+      <visual name="mast_visual">
+        <pose>0.12 0 0.19 0 0 0</pose>
+        <geometry><cylinder><radius>0.012</radius><length>0.22</length></cylinder></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+      </visual>
+      <visual name="camera_box_visual">
+        <pose>0.115 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.03 0.06 0.04</size></box></geometry>
+        <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material>
+      </visual>
+      <visual name="lidar_visual">
+        <pose>0.05 0 0.115 0 0 0</pose>
+        <geometry><cylinder><radius>0.035</radius><length>0.05</length></cylinder></geometry>
+        <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material>
+      </visual>
+
+      <!-- 2D lidar: ROS frame base_scan, mounted at (0.05, 0, 0.14) -->
+      <sensor name="lidar" type="gpu_lidar">
+        <pose>0.05 0 0.14 0 0 0</pose>
+        <topic>/scan</topic>
+        <gz_frame_id>base_scan</gz_frame_id>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+
+      <!-- camera: ROS frames camera_link (x forward) / camera_optical_frame; mounted at (0.12, 0, 0.30) -->
+      <sensor name="camera" type="camera">
+        <pose>0.12 0 0.30 0 0 0</pose>
+        <topic>/camera/image_raw</topic>
+        <gz_frame_id>camera_optical_frame</gz_frame_id>
+        <update_rate>15</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip><near>0.05</near><far>20</far></clip>
+        </camera>
+      </sensor>
+
+      <!-- IMU: ROS frame imu_link, at (0, 0, 0.05) -->
+      <sensor name="imu" type="imu">
+        <pose>0 0 0.05 0 0 0</pose>
+        <topic>/imu</topic>
+        <gz_frame_id>imu_link</gz_frame_id>
+        <update_rate>50</update_rate>
+        <always_on>true</always_on>
+      </sensor>
+    </link>
+
+    <link name="left_wheel">
+      <pose>0 0.15 0 -1.5707 0 0</pose>
+      <inertial>
+        <mass>0.4</mass>
+        <inertia><ixx>0.00028</ixx><iyy>0.00028</iyy><izz>0.0005</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision"><geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry></collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <link name="right_wheel">
+      <pose>0 -0.15 0 -1.5707 0 0</pose>
+      <inertial>
+        <mass>0.4</mass>
+        <inertia><ixx>0.00028</ixx><iyy>0.00028</iyy><izz>0.0005</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision"><geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry></collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+      <axis>
+        <xyz expressed_in="__model__">0 1 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
+    </joint>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+      <axis>
+        <xyz expressed_in="__model__">0 1 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
+    </joint>
+
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.30</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <max_linear_acceleration>1.5</max_linear_acceleration>
+      <max_angular_acceleration>3.0</max_angular_acceleration>
+    </plugin>
+  </model>
+</sdf>

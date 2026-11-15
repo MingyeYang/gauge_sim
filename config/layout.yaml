@@ -1,0 +1,67 @@
+# Plant layout. Units: metres / degrees. World origin (0,0) = robot start pose.
+# After editing this file run:   python3 scripts/generate_world.py
+# and (optional) check it with:  python3 scripts/check_layout.py
+#
+# "facing" = direction (degrees, 0 = +x, 90 = +y) that the gauge face / wall surface points to.
+
+plant_name: plant
+threshold: 70.0        # one shared threshold: reading > threshold  => breach
+full_scale: 100.0
+dial_sweep_deg: 270.0  # needle sweep from 0 to full scale
+dial_start_deg: 225.0  # needle angle (math convention, CCW from +x of the image) at reading 0
+dial_flip_h: false     # set true if the dial digits look mirrored in Gazebo
+dial_flip_v: false     # set true if the dial looks upside down in Gazebo
+
+robot:
+  start: {x: 0.0, y: 0.0, z: 0.06, yaw_deg: 0.0}
+  inflate_radius: 0.30   # used only by check_layout.py
+
+view_distance: 0.9       # robot stops this far in front of a gauge (view pose in ground truth)
+
+wall_thickness: 0.2
+wall_height: 2.5
+
+# Outer walls and partitions: straight segments (x1,y1)-(x2,y2)
+walls:
+  - {name: wall_south, x1: -8.0, y1: -6.0, x2: 12.0, y2: -6.0}
+  - {name: wall_north, x1: -8.0, y1:  8.0, x2: 12.0, y2:  8.0}
+  - {name: wall_west,  x1: -8.0, y1: -6.0, x2: -8.0, y2:  8.0}
+  - {name: wall_east,  x1: 12.0, y1: -6.0, x2: 12.0, y2:  8.0}
+  - {name: part_1,     x1: -8.0, y1:  3.0, x2: -1.0, y2:  3.0}   # divides west office from south hall
+  - {name: part_2,     x1: -3.0, y1: -6.0, x2: -3.0, y2: -2.0}   # forms a bay in the south-west corner
+
+# Solid boxes (machine hall, shelves, pillars): centre x,y ; size sx,sy,sz
+boxes:
+  - {name: hall,     x: 6.0,  y: 2.0,  sx: 6.0, sy: 4.0, sz: 2.5, color: [0.55, 0.57, 0.60]}
+  - {name: shelf_1,  x: 6.0,  y: -5.2, sx: 3.0, sy: 0.6, sz: 1.8, color: [0.80, 0.55, 0.15]}   # blocks gauge G07
+  - {name: pillar_1, x: 0.0,  y: 7.2,  sx: 0.4, sy: 0.4, sz: 2.5, color: [0.60, 0.60, 0.60]}
+  - {name: pillar_2, x: 10.5, y: 6.8,  sx: 0.4, sy: 0.4, sz: 2.5, color: [0.60, 0.60, 0.60]}
+  - {name: crate_1,  x: -5.5, y: 5.5,  sx: 1.0, sy: 1.0, sz: 0.8, color: [0.55, 0.40, 0.25]}
+
+# Cylinders (tanks): centre x,y ; radius r ; height h
+cylinders:
+  - {name: tank_1, x: -5.5, y: -4.0, r: 0.6, h: 2.2, color: [0.30, 0.50, 0.70]}
+  - {name: tank_2, x: 8.5,  y: -4.8, r: 0.8, h: 2.2, color: [0.30, 0.50, 0.70]}
+
+# Gauges: (x,y) = point on the wall surface where the gauge back touches; z = gauge centre height.
+# blocked: true means "intentionally unreachable / occluded" (tests the retry logic).
+gauges:
+  - {id: G01, x: -7.9, y:  5.5, z: 0.45, facing:    0, reading: 35.0}
+  - {id: G02, x: -5.0, y:  2.9, z: 0.55, facing:  -90, reading: 82.0}
+  - {id: G03, x:  6.0, y:  0.0, z: 0.45, facing:  -90, reading: 68.0}
+  - {id: G04, x:  9.0, y:  2.0, z: 0.35, facing:    0, reading: 91.0}
+  - {id: G05, x: 11.9, y:  5.0, z: 0.55, facing:  180, reading: 12.0}
+  - {id: G06, x:  5.0, y:  4.0, z: 0.45, facing:   90, reading: 72.0}
+  - {id: G07, x:  6.0, y: -5.9, z: 0.45, facing:   90, reading: 55.0, blocked: true, note: "behind shelf_1"}
+  - {id: G08, x: -3.1, y: -4.0, z: 0.45, facing:  180, reading: 77.0}
+
+# Moving workers: cylinders driven back and forth along a path (open loop, repeatable).
+workers:
+  - name: worker1
+    speed: 0.5
+    pause_s: 2.0
+    path: [[-1.0, -3.0], [11.0, -3.0]]
+  - name: worker2
+    speed: 0.4
+    pause_s: 3.0
+    path: [[-1.0, 6.0], [11.0, 6.0]]
