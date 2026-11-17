@@ -125,6 +125,18 @@ def main():
         print(f"{'FAIL' if bad else 'OK  '}  {w['name']} path {'touches an obstacle' if bad else 'is clear'}")
         ok = ok and not bad
 
+
+    # pipes are visual only: they must not cross the lidar plane (0.19 m) and nothing below 1.5 m may float in free space
+    for pipe in layout.get("pipes", []):
+        bad = []
+        for (x, y, z) in pipe["points"]:
+            if z < 0.5:
+                bad.append(f"({x},{y},{z}) lower than 0.5 m")
+            elif z < 1.5 and not hit(obs, x, y, 0.1):
+                bad.append(f"({x},{y},{z}) below 1.5 m but not standing on equipment")
+        print(f"{'FAIL' if bad else 'OK  '}  pipe {pipe['name']} " + ("; ".join(bad) if bad else "heights are safe"))
+        ok = ok and not bad
+
     print("RESULT:", "ALL GOOD" if ok else "PROBLEMS FOUND - edit config/layout.yaml and re-run")
     return 0 if ok else 1
 

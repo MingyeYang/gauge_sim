@@ -37,11 +37,14 @@ boxes:
   - {name: pillar_1, x: 0.0,  y: 7.2,  sx: 0.4, sy: 0.4, sz: 2.5, color: [0.60, 0.60, 0.60]}
   - {name: pillar_2, x: 10.5, y: 6.8,  sx: 0.4, sy: 0.4, sz: 2.5, color: [0.60, 0.60, 0.60]}
   - {name: crate_1,  x: -5.5, y: 5.5,  sx: 1.0, sy: 1.0, sz: 0.8, color: [0.55, 0.40, 0.25]}
+  - {name: cabinet_1,   x: -7.65, y: -0.5, sx: 0.5, sy: 1.0, sz: 1.8, color: [0.30, 0.35, 0.40]}   # control cabinet on the west wall
+  - {name: pump_skid_1, x: 1.9,   y: -5.0, sx: 1.4, sy: 0.8, sz: 0.5, color: [0.20, 0.30, 0.50]}   # pump base plate
 
 # Cylinders (tanks): centre x,y ; radius r ; height h
 cylinders:
   - {name: tank_1, x: -5.5, y: -4.0, r: 0.6, h: 2.2, color: [0.30, 0.50, 0.70]}
   - {name: tank_2, x: 8.5,  y: -4.8, r: 0.8, h: 2.2, color: [0.30, 0.50, 0.70]}
+  - {name: pump_motor_1, x: 1.5, y: -5.0, r: 0.22, h: 0.95, color: [0.70, 0.15, 0.15]}
 
 # Gauges: (x,y) = point on the wall surface where the gauge back touches; z = gauge centre height.
 # blocked: true means "intentionally unreachable / occluded" (tests the retry logic).
@@ -65,3 +68,38 @@ workers:
     speed: 0.4
     pause_s: 3.0
     path: [[-1.0, 6.0], [11.0, 6.0]]
+
+# ---------------------------------------------------------------------------------------------
+# Industrial details. VISUAL ONLY (no collision), so they never change the physics or the check above.
+# Safe for the lidar (scan plane is 0.19 m high): every pipe is >= 0.5 m high and either overhead
+# (z >= 1.5, above the robot) or standing on equipment. check_layout.py verifies this.
+# ---------------------------------------------------------------------------------------------
+pipe_flange_every: 3.0   # a flange ring (and wall bracket) every N metres along a pipe
+
+# Pipes: polyline through points [x, y, z]; radius in m. Colours follow industrial colour coding.
+# bracket: optional wall bracket, dir = unit direction (x, y) from the pipe to the wall, length in m.
+pipes:
+  - {name: gas_main,     color: [0.90, 0.75, 0.10], radius: 0.12, points: [[-7.65, 7.65, 2.2], [11.65, 7.65, 2.2]], bracket: {dir: [0, 1], length: 0.25}}
+  - {name: water_south,  color: [0.15, 0.55, 0.25], radius: 0.10, points: [[-7.65, -5.65, 2.35], [11.65, -5.65, 2.35]], bracket: {dir: [0, -1], length: 0.25}}
+  - {name: air_west,     color: [0.15, 0.35, 0.75], radius: 0.08, points: [[-7.65, -5.65, 1.8], [-7.65, 7.65, 1.8]], bracket: {dir: [-1, 0], length: 0.25}}
+  - {name: steam_east,   color: [0.65, 0.67, 0.70], radius: 0.10, points: [[11.65, -5.65, 1.85], [11.65, 7.65, 1.85]], bracket: {dir: [1, 0], length: 0.25}}
+  - {name: gas_branch,   color: [0.90, 0.75, 0.10], radius: 0.07, points: [[3.0, 7.65, 2.2], [3.0, 4.0, 2.2]]}
+  - {name: hall_steam,   color: [0.65, 0.67, 0.70], radius: 0.07, points: [[3.0, -0.15, 2.05], [9.0, -0.15, 2.05]], bracket: {dir: [0, 1], length: 0.15}}
+  - {name: tank_1_riser, color: [0.15, 0.55, 0.25], radius: 0.08, points: [[-5.5, -4.0, 2.2], [-5.5, -4.0, 2.35], [-5.5, -5.65, 2.35]]}
+  - {name: tank_2_riser, color: [0.15, 0.55, 0.25], radius: 0.08, points: [[8.5, -4.8, 2.2], [8.5, -4.8, 2.35], [8.5, -5.65, 2.35]]}
+  - {name: pump_riser,   color: [0.15, 0.55, 0.25], radius: 0.08, points: [[1.9, -5.0, 0.5], [1.9, -5.0, 2.0], [1.9, -5.65, 2.0], [1.9, -5.65, 2.35]]}
+
+# Hand valves hanging below a pipe (x, y, z = pipe centre point; r = pipe radius)
+valves:
+  - {x: 3.0,  y: 7.65,  z: 2.2,  r: 0.12}
+  - {x: -5.5, y: -5.3,  z: 2.35, r: 0.08}
+  - {x: 8.5,  y: -5.3,  z: 2.35, r: 0.08}
+  - {x: 6.0,  y: -0.15, z: 2.05, r: 0.07}
+  - {x: -7.65, y: 1.0,  z: 1.8,  r: 0.08}
+
+# Yellow floor safety lines (flat, 4 mm high): a walkway rectangle around the machine hall
+floor_marks:
+  - {x1: 2.4, y1: -0.6, x2: 9.6, y2: -0.6, width: 0.12, color: [0.95, 0.80, 0.10]}
+  - {x1: 9.6, y1: -0.6, x2: 9.6, y2: 4.6,  width: 0.12, color: [0.95, 0.80, 0.10]}
+  - {x1: 9.6, y1: 4.6,  x2: 2.4, y2: 4.6,  width: 0.12, color: [0.95, 0.80, 0.10]}
+  - {x1: 2.4, y1: 4.6,  x2: 2.4, y2: -0.6, width: 0.12, color: [0.95, 0.80, 0.10]}

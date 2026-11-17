@@ -132,6 +132,22 @@
         <visual name="visual"><geometry><box><size>1 1 0.8</size></box></geometry><material><ambient>0.55 0.4 0.25 1</ambient><diffuse>0.55 0.4 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
       </link>
     </model>
+    <model name="cabinet_1">
+      <static>true</static>
+      <pose>-7.65 -0.5 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.5 1 1.8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.5 1 1.8</size></box></geometry><material><ambient>0.3 0.35 0.4 1</ambient><diffuse>0.3 0.35 0.4 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="pump_skid_1">
+      <static>true</static>
+      <pose>1.9 -5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.4 0.8 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.4 0.8 0.5</size></box></geometry><material><ambient>0.2 0.3 0.5 1</ambient><diffuse>0.2 0.3 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
     <model name="tank_1">
       <static>true</static>
       <pose>-5.5 -4 1.1 0 0 0</pose>
@@ -146,6 +162,14 @@
       <link name="link">
         <collision name="collision"><geometry><cylinder><radius>0.8</radius><length>2.2</length></cylinder></geometry></collision>
         <visual name="visual"><geometry><cylinder><radius>0.8</radius><length>2.2</length></cylinder></geometry><material><ambient>0.3 0.5 0.7 1</ambient><diffuse>0.3 0.5 0.7 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="pump_motor_1">
+      <static>true</static>
+      <pose>1.5 -5 0.475 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.22</radius><length>0.95</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.22</radius><length>0.95</length></cylinder></geometry><material><ambient>0.7 0.15 0.15 1</ambient><diffuse>0.7 0.15 0.15 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
       </link>
     </model>
     <model name="gauge_G01">
@@ -316,6 +340,107 @@
         </visual>
       </link>
     </model>
+    <model name="industrial_details">
+      <static>true</static>
+      <link name="link">
+        <visual name="gas_main_seg0"><pose>2 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.12</radius><length>19.3</length></cylinder></geometry><material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.9 0.75 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_flange0"><pose>-7.65 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.174</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_flange1"><pose>-4.4333 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.174</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_bracket1"><pose>-4.4333 7.775 2.2 0 0 1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_flange2"><pose>-1.2167 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.174</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_bracket2"><pose>-1.2167 7.775 2.2 0 0 1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_flange3"><pose>2 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.174</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_bracket3"><pose>2 7.775 2.2 0 0 1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_flange4"><pose>5.2167 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.174</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_bracket4"><pose>5.2167 7.775 2.2 0 0 1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_flange5"><pose>8.4333 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.174</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_bracket5"><pose>8.4333 7.775 2.2 0 0 1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_main_seg0_flange6"><pose>11.65 7.65 2.2 0 1.5708 0</pose><geometry><cylinder><radius>0.174</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0"><pose>2 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.1</radius><length>19.3</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_flange0"><pose>-7.65 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_flange1"><pose>-4.4333 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_bracket1"><pose>-4.4333 -5.775 2.35 0 0 -1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_flange2"><pose>-1.2167 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_bracket2"><pose>-1.2167 -5.775 2.35 0 0 -1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_flange3"><pose>2 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_bracket3"><pose>2 -5.775 2.35 0 0 -1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_flange4"><pose>5.2167 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_bracket4"><pose>5.2167 -5.775 2.35 0 0 -1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_flange5"><pose>8.4333 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_bracket5"><pose>8.4333 -5.775 2.35 0 0 -1.5708</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="water_south_seg0_flange6"><pose>11.65 -5.65 2.35 0 1.5708 0</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0"><pose>-7.65 1 1.8 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.08</radius><length>13.3</length></cylinder></geometry><material><ambient>0.15 0.35 0.75 1</ambient><diffuse>0.15 0.35 0.75 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_flange0"><pose>-7.65 -5.65 1.8 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_flange1"><pose>-7.65 -2.325 1.8 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_bracket1"><pose>-7.775 -2.325 1.8 0 0 3.1416</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_flange2"><pose>-7.65 1 1.8 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_bracket2"><pose>-7.775 1 1.8 0 0 3.1416</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_flange3"><pose>-7.65 4.325 1.8 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_bracket3"><pose>-7.775 4.325 1.8 0 0 3.1416</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="air_west_seg0_flange4"><pose>-7.65 7.65 1.8 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0"><pose>11.65 1 1.85 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>13.3</length></cylinder></geometry><material><ambient>0.65 0.67 0.7 1</ambient><diffuse>0.65 0.67 0.7 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_flange0"><pose>11.65 -5.65 1.85 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_flange1"><pose>11.65 -2.325 1.85 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_bracket1"><pose>11.775 -2.325 1.85 0 0 0</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_flange2"><pose>11.65 1 1.85 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_bracket2"><pose>11.775 1 1.85 0 0 0</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_flange3"><pose>11.65 4.325 1.85 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_bracket3"><pose>11.775 4.325 1.85 0 0 0</pose><geometry><box><size>0.25 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="steam_east_seg0_flange4"><pose>11.65 7.65 1.85 0 1.5708 1.5708</pose><geometry><cylinder><radius>0.145</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_branch_seg0"><pose>3 5.825 2.2 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.07</radius><length>3.65</length></cylinder></geometry><material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.9 0.75 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_branch_seg0_flange0"><pose>3 7.65 2.2 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.1015</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="gas_branch_seg0_flange1"><pose>3 4 2.2 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.1015</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="hall_steam_seg0"><pose>6 -0.15 2.05 0 1.5708 0</pose><geometry><cylinder><radius>0.07</radius><length>6</length></cylinder></geometry><material><ambient>0.65 0.67 0.7 1</ambient><diffuse>0.65 0.67 0.7 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="hall_steam_seg0_flange0"><pose>3 -0.15 2.05 0 1.5708 0</pose><geometry><cylinder><radius>0.1015</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="hall_steam_seg0_flange1"><pose>6 -0.15 2.05 0 1.5708 0</pose><geometry><cylinder><radius>0.1015</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="hall_steam_seg0_bracket1"><pose>6 -0.075 2.05 0 0 1.5708</pose><geometry><box><size>0.15 0.05 0.07</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="hall_steam_seg0_flange2"><pose>9 -0.15 2.05 0 1.5708 0</pose><geometry><cylinder><radius>0.1015</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_1_riser_seg0"><pose>-5.5 -4 2.275 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.15</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_1_riser_seg0_flange0"><pose>-5.5 -4 2.2 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_1_riser_seg0_flange1"><pose>-5.5 -4 2.35 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_1_riser_seg1"><pose>-5.5 -4.825 2.35 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.08</radius><length>1.65</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_1_riser_seg1_flange0"><pose>-5.5 -4 2.35 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_1_riser_seg1_flange1"><pose>-5.5 -5.65 2.35 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_1_riser_elbow0"><pose>-5.5 -4 2.35 0 0 0</pose><geometry><sphere><radius>0.08</radius></sphere></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_2_riser_seg0"><pose>8.5 -4.8 2.275 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.15</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_2_riser_seg0_flange0"><pose>8.5 -4.8 2.2 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_2_riser_seg0_flange1"><pose>8.5 -4.8 2.35 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_2_riser_seg1"><pose>8.5 -5.225 2.35 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.08</radius><length>0.85</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_2_riser_seg1_flange0"><pose>8.5 -4.8 2.35 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_2_riser_seg1_flange1"><pose>8.5 -5.65 2.35 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="tank_2_riser_elbow0"><pose>8.5 -4.8 2.35 0 0 0</pose><geometry><sphere><radius>0.08</radius></sphere></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg0"><pose>1.9 -5 1.25 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>1.5</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg0_flange0"><pose>1.9 -5 0.5 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg0_flange1"><pose>1.9 -5 2 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg1"><pose>1.9 -5.325 2 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.08</radius><length>0.65</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg1_flange0"><pose>1.9 -5 2 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg1_flange1"><pose>1.9 -5.65 2 0 1.5708 -1.5708</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg2"><pose>1.9 -5.65 2.175 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>0.35</length></cylinder></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg2_flange0"><pose>1.9 -5.65 2 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_seg2_flange1"><pose>1.9 -5.65 2.35 0 0 0</pose><geometry><cylinder><radius>0.116</radius><length>0.05</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_elbow0"><pose>1.9 -5 2 0 0 0</pose><geometry><sphere><radius>0.08</radius></sphere></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="pump_riser_elbow1"><pose>1.9 -5.65 2 0 0 0</pose><geometry><sphere><radius>0.08</radius></sphere></geometry><material><ambient>0.15 0.55 0.25 1</ambient><diffuse>0.15 0.55 0.25 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve0_stem"><pose>3 7.65 1.97 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.22</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve0_wheel"><pose>3 7.65 1.845 0 0 0</pose><geometry><cylinder><radius>0.1</radius><length>0.03</length></cylinder></geometry><material><ambient>0.78 0.1 0.1 1</ambient><diffuse>0.78 0.1 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve0_body"><pose>3 7.65 2.2 0 0 0</pose><geometry><cylinder><radius>0.156</radius><length>0.14</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve1_stem"><pose>-5.5 -5.3 2.16 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.22</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve1_wheel"><pose>-5.5 -5.3 2.035 0 0 0</pose><geometry><cylinder><radius>0.1</radius><length>0.03</length></cylinder></geometry><material><ambient>0.78 0.1 0.1 1</ambient><diffuse>0.78 0.1 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve1_body"><pose>-5.5 -5.3 2.35 0 0 0</pose><geometry><cylinder><radius>0.104</radius><length>0.14</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve2_stem"><pose>8.5 -5.3 2.16 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.22</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve2_wheel"><pose>8.5 -5.3 2.035 0 0 0</pose><geometry><cylinder><radius>0.1</radius><length>0.03</length></cylinder></geometry><material><ambient>0.78 0.1 0.1 1</ambient><diffuse>0.78 0.1 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve2_body"><pose>8.5 -5.3 2.35 0 0 0</pose><geometry><cylinder><radius>0.104</radius><length>0.14</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve3_stem"><pose>6 -0.15 1.87 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.22</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve3_wheel"><pose>6 -0.15 1.745 0 0 0</pose><geometry><cylinder><radius>0.1</radius><length>0.03</length></cylinder></geometry><material><ambient>0.78 0.1 0.1 1</ambient><diffuse>0.78 0.1 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve3_body"><pose>6 -0.15 2.05 0 0 0</pose><geometry><cylinder><radius>0.091</radius><length>0.14</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve4_stem"><pose>-7.65 1 1.61 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.22</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve4_wheel"><pose>-7.65 1 1.485 0 0 0</pose><geometry><cylinder><radius>0.1</radius><length>0.03</length></cylinder></geometry><material><ambient>0.78 0.1 0.1 1</ambient><diffuse>0.78 0.1 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="valve4_body"><pose>-7.65 1 1.8 0 0 0</pose><geometry><cylinder><radius>0.104</radius><length>0.14</length></cylinder></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="floor_mark0"><pose>6 -0.6 0.002 0 0 0</pose><geometry><box><size>7.32 0.12 0.004</size></box></geometry><material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="floor_mark1"><pose>9.6 2 0.002 0 0 1.5708</pose><geometry><box><size>5.32 0.12 0.004</size></box></geometry><material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="floor_mark2"><pose>6 4.6 0.002 0 0 3.1416</pose><geometry><box><size>7.32 0.12 0.004</size></box></geometry><material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="floor_mark3"><pose>2.4 2 0.002 0 0 -1.5708</pose><geometry><box><size>5.32 0.12 0.004</size></box></geometry><material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+      </link>
+    </model>
     <model name="worker1">
       <pose>-1 -3 0.62 0 0 0</pose>
       <link name="body">
@@ -334,6 +459,17 @@
       </link>
       <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
         <topic>/worker1/cmd_vel</topic>
+      </plugin>
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_visual_pose>false</publish_visual_pose>
+        <publish_collision_pose>false</publish_collision_pose>
+        <publish_sensor_pose>false</publish_sensor_pose>
+        <publish_nested_model_pose>false</publish_nested_model_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <static_publisher>false</static_publisher>
+        <update_frequency>20</update_frequency>
       </plugin>
     </model>
     <model name="worker2">
@@ -354,6 +490,17 @@
       </link>
       <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
         <topic>/worker2/cmd_vel</topic>
+      </plugin>
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_visual_pose>false</publish_visual_pose>
+        <publish_collision_pose>false</publish_collision_pose>
+        <publish_sensor_pose>false</publish_sensor_pose>
+        <publish_nested_model_pose>false</publish_nested_model_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <static_publisher>false</static_publisher>
+        <update_frequency>20</update_frequency>
       </plugin>
     </model>
   </world>

@@ -191,8 +191,90 @@ def worker_model(w):
       <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
         <topic>/{name}/cmd_vel</topic>
       </plugin>
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_visual_pose>false</publish_visual_pose>
+        <publish_collision_pose>false</publish_collision_pose>
+        <publish_sensor_pose>false</publish_sensor_pose>
+        <publish_nested_model_pose>false</publish_nested_model_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <static_publisher>false</static_publisher>
+        <update_frequency>20</update_frequency>
+      </plugin>
     </model>
 """
+
+
+
+# ----------------------------------------------------------------------------- industrial details (visual only)
+def _cyl_visual(name, centre, rpy, radius, length, color):
+    x, y, z = centre
+    r_, p_, y_ = rpy
+    return (f'        <visual name="{name}"><pose>{r4(x)} {r4(y)} {r4(z)} {r4(r_)} {r4(p_)} {r4(y_)}</pose>'
+            f'<geometry><cylinder><radius>{r4(radius)}</radius><length>{r4(length)}</length></cylinder></geometry>'
+            f'{material(color)}</visual>\n')
+
+
+def _sphere_visual(name, centre, radius, color):
+    x, y, z = centre
+    return (f'        <visual name="{name}"><pose>{r4(x)} {r4(y)} {r4(z)} 0 0 0</pose>'
+            f'<geometry><sphere><radius>{r4(radius)}</radius></sphere></geometry>{material(color)}</visual>\n')
+
+
+def _box_visual(name, centre, yaw, size, color):
+    x, y, z = centre
+    return (f'        <visual name="{name}"><pose>{r4(x)} {r4(y)} {r4(z)} 0 0 {r4(yaw)}</pose>'
+            f'<geometry><box><size>{r4(size[0])} {r4(size[1])} {r4(size[2])}</size></box></geometry>'
+            f'{material(color)}</visual>\n')
+
+
+def _axis_rpy(p0, p1):
+    """Length and roll/pitch/yaw that turn a z-axis cylinder into one running from p0 to p1."""
+    dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    length = math.sqrt(dx * dx + dy * dy + dz * dz)
+    return length, (0.0, math.acos(max(-1.0, min(1.0, dz / length))), math.atan2(dy, dx))
+
+
+def details_model(layout):
+    """One static model with only visuals: pipes, flanges, brackets, valves and floor safety lines."""
+    steel = [0.45, 0.47, 0.50]
+    every = float(layout.get("pipe_flange_every", 3.0))
+    v = []
+    for pipe in layout.get("pipes", []):
+        n, r, col = pipe["name"], pipe["radius"], pipe["color"]
+        pts = pipe["points"]
+        for k, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
+            length, rpy = _axis_rpy(a, b)
+            mid = [(a[i] + b[i]) / 2.0 for i in range(3)]
+            v.append(_cyl_visual(f"{n}_seg{k}", mid, rpy, r, length, col))
+            # flange rings at both ends and every `every` metres in between
+            count = max(1, int(length / every))
+            ts = sorted({0.0, 1.0} | {i / count for i in range(1, count)})
+            for i, t in enumerate(ts):
+                c = [a[j] + (b[j] - a[j]) * t for j in range(3)]
+                v.append(_cyl_visual(f"{n}_seg{k}_flange{i}", c, rpy, r * 1.45, 0.05, steel))
+                br = pipe.get("bracket")
+                if br and 0.0 < t < 1.0:
+                    d = br["dir"]
+                    L = br["length"]
+                    v.append(_box_visual(f"{n}_seg{k}_bracket{i}",
+                                         [c[0] + d[0] * L / 2.0, c[1] + d[1] * L / 2.0, c[2]],
+                                         math.atan2(d[1], d[0]), [L, 0.05, 0.07], steel))
+        for k, pt in enumerate(pts[1:-1]):   # smooth elbows
+            v.append(_sphere_visual(f"{n}_elbow{k}", pt, r, col))
+    red = [0.78, 0.10, 0.10]
+    for k, vl in enumerate(layout.get("valves", [])):
+        x, y, z, r = vl["x"], vl["y"], vl["z"], vl["r"]
+        v.append(_cyl_visual(f"valve{k}_stem", [x, y, z - r - 0.11], (0, 0, 0), 0.015, 0.22, steel))
+        v.append(_cyl_visual(f"valve{k}_wheel", [x, y, z - r - 0.235], (0, 0, 0), 0.10, 0.03, red))
+        v.append(_cyl_visual(f"valve{k}_body", [x, y, z], (0, 0, 0), r * 1.3, 0.14, steel))
+    for k, m in enumerate(layout.get("floor_marks", [])):
+        dx, dy = m["x2"] - m["x1"], m["y2"] - m["y1"]
+        v.append(_box_visual(f"floor_mark{k}", [(m["x1"] + m["x2"]) / 2.0, (m["y1"] + m["y2"]) / 2.0, 0.002],
+                             math.atan2(dy, dx), [math.hypot(dx, dy) + m["width"], m["width"], 0.004], m["color"]))
+    return ('    <model name="industrial_details">\n      <static>true</static>\n      <link name="link">\n'
+            + "".join(v) + '      </link>\n    </model>\n')
 
 
 def world_sdf(layout, with_workers):
@@ -255,6 +337,7 @@ def world_sdf(layout, with_workers):
         out.append(cylinder_model(c["name"], c["x"], c["y"], c["r"], c["h"], c["color"]))
     for g in layout["gauges"]:
         out.append(gauge_model(g))
+    out.append(details_model(layout))
     if with_workers:
         for w in layout["workers"]:
             out.append(worker_model(w))
@@ -315,6 +398,15 @@ def bridge_yaml(layout):
     for w in layout["workers"]:
         e.append(entry(f"/{w['name']}/cmd_vel", f"/{w['name']}/cmd_vel",
                        "geometry_msgs/msg/Twist", "gz.msgs.Twist", "ROS_TO_GZ"))
+    # evaluation interface: true poses and robot body contacts (read by scripts/eval_interface.py)
+    for m in ["robot"] + [w["name"] for w in layout["workers"]]:
+        e.append(entry(f"/model/{m}/pose", f"/model/{m}/pose",
+                       "tf2_msgs/msg/TFMessage", "gz.msgs.Pose_V", "GZ_TO_ROS"))
+    # Gazebo publishes the contact sensor ONLY on its default topic (the <topic> tag is ignored for contact
+    # sensors), so listen there and expose it to ROS under the short name /robot/contacts.
+    gz_contact = f"/world/{layout['plant_name']}/model/robot/link/base_link/sensor/bumper/contact"
+    e.append(entry("/robot/contacts", gz_contact,
+                   "ros_gz_interfaces/msg/Contacts", "gz.msgs.Contacts", "GZ_TO_ROS"))
     return e
 
 

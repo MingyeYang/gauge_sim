@@ -87,6 +87,14 @@ def generate_launch_description():
             output="screen",
         ),
 
+        # ground truth + collision log for the evaluation (see README)
+        Node(
+            package="gauge_sim",
+            executable="eval_interface.py",
+            parameters=[{"use_sim_time": True}],
+            output="screen",
+        ),
+
         Node(
             package="rviz2",
             executable="rviz2",

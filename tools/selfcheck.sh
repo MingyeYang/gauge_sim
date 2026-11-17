@@ -34,6 +34,11 @@ for f in base_scan camera_link camera_optical_frame imu_link; do
   if echo "$tfs" | grep -q "$f"; then ok "/tf_static contains $f"; else bad "/tf_static has no $f"; fi
 done
 
+echo "== evaluation interface =="
+if ros2 node list 2> /dev/null | grep -q eval_interface; then ok "eval_interface node is running"; else bad "eval_interface node is not running"; fi
+check_data /ground_truth/robot_pose
+check_data /eval/collision_count
+
 echo "== workers =="
 if ros2 node list 2> /dev/null | grep -q worker_mover; then ok "worker_mover node is running"; else echo "INFO  worker_mover not running (fine if you started with workers:=false)"; fi
 

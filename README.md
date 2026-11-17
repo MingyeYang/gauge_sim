@@ -31,6 +31,23 @@ bash ~/ros2_ws/src/gauge_sim/tools/selfcheck.sh      # PASS/FAIL check of topics
 Frames: `map` (created by SLAM/localisation) -> `odom` -> `base_link` -> sensors.
 The simulation does NOT publish `map`. It does not use `base_footprint`.
 
+## Evaluation interface (ground truth + collisions)
+
+Started automatically by the launch file (`scripts/eval_interface.py`). The sim only provides the TRUE values;
+reading error / success rate etc. are computed by the evaluation scripts, not here.
+
+| Topic | Type | Meaning |
+|---|---|---|
+| `/ground_truth/robot_pose` | geometry_msgs/PoseStamped | true robot pose, frame `world` (= `map` if SLAM starts at the robot start pose) |
+| `/ground_truth/worker1_pose`, `/ground_truth/worker2_pose` | PoseStamped | true worker poses |
+| `/eval/min_worker_distance` | std_msgs/Float32 | centre-to-centre distance robot - nearest worker (m) |
+| `/eval/collision_count` | std_msgs/Int32 | collision EVENTS so far (latched; pushing on a wall for 5 s = 1 event) |
+
+Every event is also appended to `~/gauge_eval/collisions.csv` (sim time, obstacle, robot pose).
+Restarting the simulation resets the count. Only the robot BODY counts (the bumper sensor in `models/robot/model.sdf`).
+If you swap the robot model, keep: a collision named `body_collision`, the `bumper` sensor on `/robot/contacts`,
+and the PosePublisher plugin (publishes `/model/robot/pose`). The bumper publishes on Gazebo's default sensor topic; `bridge.yaml` maps it to `/robot/contacts` (names robot / base_link / bumper must stay).
+
 ## World
 
 * World origin = robot start pose (0, 0, yaw 0). If SLAM starts there, map frame = world frame.
@@ -74,7 +91,16 @@ config/   layout.yaml (edit)  bridge.yaml, gauges_gt.yaml (generated)
 launch/   sim.launch.py
 models/   robot/  gauge_assets/textures/ (generated)
 rviz/     sim.rviz
-scripts/  generate_world.py  check_layout.py  worker_mover.py
+scripts/  generate_world.py  check_layout.py  worker_mover.py  eval_interface.py  eval_logic.py
 tools/    selfcheck.sh  install_deps.sh
 worlds/   plant.sdf  plant_no_workers.sdf (generated)
 ```
+
+## Industrial details (pipes, valves, floor lines)
+
+Defined in `config/layout.yaml` (`pipes`, `valves`, `floor_marks`, plus the `cabinet_1`, `pump_skid_1`, `pump_motor_1`
+equipment) and drawn by `generate_world.py` into one static model `industrial_details`.
+They are VISUAL ONLY (no collision), so they never change physics or navigation: every pipe is overhead
+(z >= 1.5 m, above the robot) or stands on equipment, and nothing crosses the lidar scan plane (0.19 m).
+The camera at gauge view poses (looks at z < 0.7 m) does not see them. `check_layout.py` verifies the heights.
+Colour code: yellow = gas, green = water, blue = compressed air, grey = steam, red = hand valves.

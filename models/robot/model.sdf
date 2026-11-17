@@ -118,6 +118,16 @@
         </camera>
       </sensor>
 
+      <!-- bumper: reports contacts of the robot BODY only (not wheels/casters, which touch the floor).
+           Published by Gazebo on /world/<world>/model/robot/link/base_link/sensor/bumper/contact (a <topic> tag
+           is ignored for contact sensors); config/bridge.yaml maps it to the ROS topic /robot/contacts,
+           and eval_interface.py turns it into collision events. Keep the names robot / base_link / bumper. -->
+      <sensor name="bumper" type="contact">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <contact><collision>body_collision</collision></contact>
+      </sensor>
+
       <!-- IMU: ROS frame imu_link, at (0, 0, 0.05) -->
       <sensor name="imu" type="imu">
         <pose>0 0 0.05 0 0 0</pose>
@@ -170,6 +180,19 @@
         <limit><lower>-1e16</lower><upper>1e16</upper></limit>
       </axis>
     </joint>
+
+    <!-- ground truth: true model pose on /model/robot/pose (bridged to ROS, read by eval_interface.py) -->
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_link_pose>false</publish_link_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <publish_model_pose>true</publish_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <static_publisher>false</static_publisher>
+      <update_frequency>20</update_frequency>
+    </plugin>
 
     <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
       <left_joint>left_wheel_joint</left_joint>
